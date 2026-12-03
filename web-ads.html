@@ -204,6 +204,28 @@
   if(!setup()){var t=0,iv=setInterval(function(){if(setup()||++t>80)clearInterval(iv);},100);}
 })();
 </script>
+
+<style>
+.adcap { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.replay { flex:0 0 auto; font-family:'Space Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#8a8a90; background:transparent; border:1px solid #d3d1ca; border-radius:100px; padding:3px 9px; line-height:1.2; cursor:pointer; white-space:nowrap; transition:color .15s ease, border-color .15s ease; }
+.replay:hover { color:#16161A; border-color:#16161A; }
+.replay.icon { width:22px; height:22px; padding:0; display:inline-flex; align-items:center; justify-content:center; font-size:13px; letter-spacing:0; }
+.hero-replay { position:absolute; top:12px; right:12px; z-index:2; background:#F7F6F3; }
+</style>
+<script>
+(function(){
+  if(window.__adReplay)return;window.__adReplay=true;
+  function reload(f){ try{ f.contentWindow.location.reload(); }catch(e){ f.src=f.src; } }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.replay'); if(!b)return; e.preventDefault();
+    if(b.getAttribute('data-replay')==='hero'){
+      var c=document.getElementById('adcanvas'); if(c) c.querySelectorAll('iframe').forEach(reload);
+    } else {
+      var fr=b.closest('.adframe'); var f=fr&&fr.querySelector('iframe'); if(f) reload(f);
+    }
+  });
+})();
+</script>
 <script>
 (function(){
   if(window.__adFit)return;window.__adFit=true;
@@ -250,33 +272,34 @@
   <p style="margin:32px 0 0;font-family:'Archivo',sans-serif;font-size:22px;line-height:1.5;color:#33333a;max-width:720px;">A range of web advertising designed for webinars, client sites, and campaigns. Built as static PNG banners and animated HTML5 units, sized to the full IAB standard set.</p>
   <div style="position:relative;aspect-ratio:16/9;border-radius:3px;overflow:hidden;margin-top:40px;background:#f1efe9;border:1px solid #e2e0d9;">
     <div style="position:absolute;inset:0;">
-      <div id="adcanvas" style="position:absolute;top:50%;left:50%;width:1236px;height:764px;display:flex;flex-direction:column;align-items:center;gap:26px;transform-origin:center center;transform:translate(-50%,-50%) scale(0.74);">
+      <div id="adcanvas" style="position:absolute;top:50%;left:50%;width:1236px;height:764px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transform-origin:center center;transform:translate(-50%,-50%) scale(0.74);">
         <div style="display:flex;align-items:flex-end;gap:24px;">
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8a90;">160 × 600</div>
-            <iframe src="assets/showcase/underdog/underdog-skyscraper.html" width="160" height="600" scrolling="no" title="Underdog 160x600" style="border:0;display:block;pointer-events:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.3);"></iframe>
-          </div>
+              <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8a90;">160 × 600</div>
+              <iframe src="assets/showcase/fastweigh/fastweigh-skyscraper.html" width="160" height="600" scrolling="no" title="Fastweigh 160x600" style="border:0;display:block;pointer-events:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.3);"></iframe>
+            </div>
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8a90;">300 × 600</div>
-            <iframe src="assets/showcase/underdog/underdog-halfpage.html" width="300" height="600" scrolling="no" title="Underdog 300x600" style="border:0;display:block;pointer-events:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.3);"></iframe>
-          </div>
+              <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8a90;">300 × 600</div>
+              <iframe src="assets/showcase/fastweigh/fastweigh-halfpage-b.html" width="300" height="600" scrolling="no" title="Fastweigh 300x600 B" style="border:0;display:block;pointer-events:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.3);"></iframe>
+            </div>
           <div style="display:flex;flex-direction:column;gap:26px;width:728px;">
             <div style="display:flex;flex-direction:column;gap:8px;width:300px;">
               <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8a90;">300 × 250</div>
-              <iframe src="assets/showcase/underdog/underdog-rectangle.html" width="300" height="250" scrolling="no" title="Underdog 300x250" style="border:0;display:block;pointer-events:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.3);"></iframe>
+              <iframe src="assets/showcase/fastweigh/fastweigh-rectangle-a.html" width="300" height="250" scrolling="no" title="Fastweigh 300x250 A" style="border:0;display:block;pointer-events:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.3);"></iframe>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;">
               <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8a90;">728 × 90</div>
-              <iframe src="assets/showcase/underdog/underdog-leaderboard.html" width="728" height="90" scrolling="no" title="Underdog 728x90" style="border:0;display:block;pointer-events:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.3);"></iframe>
+              <iframe src="assets/showcase/fastweigh/fastweigh-leaderboard.html" width="728" height="90" scrolling="no" title="Fastweigh 728x90" style="border:0;display:block;pointer-events:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.3);"></iframe>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;width:320px;">
+              <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8a90;">320 × 50</div>
+              <iframe src="assets/showcase/fastweigh/fastweigh-mobilebanner.html" width="320" height="50" scrolling="no" title="Fastweigh 320x50" style="border:0;display:block;pointer-events:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.3);"></iframe>
             </div>
           </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8a90;">970 × 90 — leaderboard</div>
-          <iframe src="assets/showcase/underdog/underdog-widebanner.html" width="970" height="90" scrolling="no" title="Underdog 970x90" style="border:0;display:block;pointer-events:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.3);"></iframe>
-        </div>
       </div>
     </div>
+    <button class="replay hero-replay" type="button" data-replay="hero" aria-label="Replay these ads">↻ Replay</button>
   </div>
 </article>
 <section style="max-width:1180px;margin:0 auto;padding:72px 40px 0;">
@@ -316,33 +339,33 @@
       <button class="adtab" data-gal="g02" data-ex="2">Underdog</button>
   </div>
       <div class="adpanel" data-gal="g02" data-ex="0" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
-        <div class="adframe"><div class="adcap">Medium Rectangle A · 300×250 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/fastweigh/fastweigh-rectangle-a.html" width="300" height="250" scrolling="no" title="Fastweigh 300x250 A"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Medium Rectangle B · 300×250 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/fastweigh/fastweigh-rectangle-b.html" width="300" height="250" scrolling="no" title="Fastweigh 300x250 B"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Medium Rectangle C · 300×250 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/fastweigh/fastweigh-rectangle-c.html" width="300" height="250" scrolling="no" title="Fastweigh 300x250 C"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Half Page A · 300×600 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/fastweigh/fastweigh-halfpage-a.html" width="300" height="600" scrolling="no" title="Fastweigh 300x600 A"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Half Page B · 300×600 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/fastweigh/fastweigh-halfpage-b.html" width="300" height="600" scrolling="no" title="Fastweigh 300x600 B"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Wide Skyscraper · 160×600 · HTML5</div><div class="adbox" style="width:160px;"><iframe src="assets/showcase/fastweigh/fastweigh-skyscraper.html" width="160" height="600" scrolling="no" title="Fastweigh 160x600"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Mobile Banner · 320×50 · HTML5</div><div class="adbox" style="width:320px;"><iframe src="assets/showcase/fastweigh/fastweigh-mobilebanner.html" width="320" height="50" scrolling="no" title="Fastweigh 320x50"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Leaderboard · 728×90 · HTML5</div><div class="adbox" style="width:728px;"><iframe src="assets/showcase/fastweigh/fastweigh-leaderboard.html" width="728" height="90" scrolling="no" title="Fastweigh 728x90"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Billboard · 970×250 · HTML5</div><div class="adbox" style="width:970px;"><iframe src="assets/showcase/fastweigh/fastweigh-billboard.html" width="970" height="250" scrolling="no" title="Fastweigh 970x250"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Native A · 1200×627 · HTML5</div><div class="adbox" style="width:600px;height:314px;"><iframe src="assets/showcase/fastweigh/fastweigh-landscape-a.html" width="1200" height="627" scrolling="no" title="Fastweigh 1200x627 A" style="transform:scale(0.5);transform-origin:top left;width:1200px;height:627px;"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Native B · 1200×627 · HTML5</div><div class="adbox" style="width:600px;height:314px;"><iframe src="assets/showcase/fastweigh/fastweigh-landscape-b.html" width="1200" height="627" scrolling="no" title="Fastweigh 1200x627 B" style="transform:scale(0.5);transform-origin:top left;width:1200px;height:627px;"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Medium Rectangle A · 300×250 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/fastweigh/fastweigh-rectangle-a.html" width="300" height="250" scrolling="no" title="Fastweigh 300x250 A"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Medium Rectangle B · 300×250 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/fastweigh/fastweigh-rectangle-b.html" width="300" height="250" scrolling="no" title="Fastweigh 300x250 B"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Medium Rectangle C · 300×250 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/fastweigh/fastweigh-rectangle-c.html" width="300" height="250" scrolling="no" title="Fastweigh 300x250 C"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Half Page A · 300×600 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/fastweigh/fastweigh-halfpage-a.html" width="300" height="600" scrolling="no" title="Fastweigh 300x600 A"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Half Page B · 300×600 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/fastweigh/fastweigh-halfpage-b.html" width="300" height="600" scrolling="no" title="Fastweigh 300x600 B"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Wide Skyscraper · 160×600 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:160px;"><iframe src="assets/showcase/fastweigh/fastweigh-skyscraper.html" width="160" height="600" scrolling="no" title="Fastweigh 160x600"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Mobile Banner · 320×50 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:320px;"><iframe src="assets/showcase/fastweigh/fastweigh-mobilebanner.html" width="320" height="50" scrolling="no" title="Fastweigh 320x50"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Leaderboard · 728×90 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:728px;"><iframe src="assets/showcase/fastweigh/fastweigh-leaderboard.html" width="728" height="90" scrolling="no" title="Fastweigh 728x90"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Billboard · 970×250 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:970px;"><iframe src="assets/showcase/fastweigh/fastweigh-billboard.html" width="970" height="250" scrolling="no" title="Fastweigh 970x250"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Native A · 1200×627 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:600px;height:314px;"><iframe src="assets/showcase/fastweigh/fastweigh-landscape-a.html" width="1200" height="627" scrolling="no" title="Fastweigh 1200x627 A" style="transform:scale(0.5);transform-origin:top left;width:1200px;height:627px;"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Native B · 1200×627 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:600px;height:314px;"><iframe src="assets/showcase/fastweigh/fastweigh-landscape-b.html" width="1200" height="627" scrolling="no" title="Fastweigh 1200x627 B" style="transform:scale(0.5);transform-origin:top left;width:1200px;height:627px;"></iframe></div></div>
       </div>
       <div class="adpanel" data-gal="g02" data-ex="1" hidden="" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
-        <div class="adframe"><div class="adcap">Medium Rectangle · 300×250 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/launchpad/launchpad-rectangle.html" width="300" height="250" scrolling="no" title="Launchpad 300x250"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Half Page · 300×600 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/launchpad/launchpad-halfpage.html" width="300" height="600" scrolling="no" title="Launchpad 300x600"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Wide Skyscraper · 160×600 · HTML5</div><div class="adbox" style="width:160px;"><iframe src="assets/showcase/launchpad/launchpad-skyscraper.html" width="160" height="600" scrolling="no" title="Launchpad 160x600"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Mobile Banner · 320×50 · HTML5</div><div class="adbox" style="width:320px;"><iframe src="assets/showcase/launchpad/launchpad-mobilebanner.html" width="320" height="50" scrolling="no" title="Launchpad 320x50"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Leaderboard · 728×90 · HTML5</div><div class="adbox" style="width:728px;"><iframe src="assets/showcase/launchpad/launchpad-leaderboard.html" width="728" height="90" scrolling="no" title="Launchpad 728x90"></iframe></div></div>
-        <div class="adframe"><div class="adcap">1200×627 · HTML5</div><div class="adbox" style="width:600px;height:314px;"><iframe src="assets/showcase/launchpad/launchpad-landscape.html" width="1200" height="627" scrolling="no" title="Launchpad 1200x627" style="transform:scale(0.5);transform-origin:top left;width:1200px;height:627px;"></iframe></div></div>
-        <div class="adframe"><div class="adcap">1080×1080 · HTML5</div><div class="adbox" style="width:540px;height:540px;"><iframe src="assets/showcase/launchpad/launchpad-square.html" width="1080" height="1080" scrolling="no" title="Launchpad 1080x1080" style="transform:scale(0.5);transform-origin:top left;width:1080px;height:1080px;"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Medium Rectangle · 300×250 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/launchpad/launchpad-rectangle.html" width="300" height="250" scrolling="no" title="Launchpad 300x250"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Half Page · 300×600 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/launchpad/launchpad-halfpage.html" width="300" height="600" scrolling="no" title="Launchpad 300x600"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Wide Skyscraper · 160×600 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:160px;"><iframe src="assets/showcase/launchpad/launchpad-skyscraper.html" width="160" height="600" scrolling="no" title="Launchpad 160x600"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Mobile Banner · 320×50 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:320px;"><iframe src="assets/showcase/launchpad/launchpad-mobilebanner.html" width="320" height="50" scrolling="no" title="Launchpad 320x50"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Leaderboard · 728×90 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:728px;"><iframe src="assets/showcase/launchpad/launchpad-leaderboard.html" width="728" height="90" scrolling="no" title="Launchpad 728x90"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>1200×627 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:600px;height:314px;"><iframe src="assets/showcase/launchpad/launchpad-landscape.html" width="1200" height="627" scrolling="no" title="Launchpad 1200x627" style="transform:scale(0.5);transform-origin:top left;width:1200px;height:627px;"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>1080×1080 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:540px;height:540px;"><iframe src="assets/showcase/launchpad/launchpad-square.html" width="1080" height="1080" scrolling="no" title="Launchpad 1080x1080" style="transform:scale(0.5);transform-origin:top left;width:1080px;height:1080px;"></iframe></div></div>
       </div>
       <div class="adpanel" data-gal="g02" data-ex="2" hidden="" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
-        <div class="adframe"><div class="adcap">Medium Rectangle · 300×250 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/underdog/underdog-rectangle.html" width="300" height="250" scrolling="no" title="Underdog 300x250"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Half Page · 300×600 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/underdog/underdog-halfpage.html" width="300" height="600" scrolling="no" title="Underdog 300x600"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Wide Skyscraper · 160×600 · HTML5</div><div class="adbox" style="width:160px;"><iframe src="assets/showcase/underdog/underdog-skyscraper.html" width="160" height="600" scrolling="no" title="Underdog 160x600"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Leaderboard · 728×90 · HTML5</div><div class="adbox" style="width:728px;"><iframe src="assets/showcase/underdog/underdog-leaderboard.html" width="728" height="90" scrolling="no" title="Underdog 728x90"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Large Leaderboard · 970×90 · HTML5</div><div class="adbox" style="width:970px;"><iframe src="assets/showcase/underdog/underdog-widebanner.html" width="970" height="90" scrolling="no" title="Underdog 970x90"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Medium Rectangle · 300×250 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/underdog/underdog-rectangle.html" width="300" height="250" scrolling="no" title="Underdog 300x250"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Half Page · 300×600 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/underdog/underdog-halfpage.html" width="300" height="600" scrolling="no" title="Underdog 300x600"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Wide Skyscraper · 160×600 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:160px;"><iframe src="assets/showcase/underdog/underdog-skyscraper.html" width="160" height="600" scrolling="no" title="Underdog 160x600"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Leaderboard · 728×90 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:728px;"><iframe src="assets/showcase/underdog/underdog-leaderboard.html" width="728" height="90" scrolling="no" title="Underdog 728x90"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Large Leaderboard · 970×90 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:970px;"><iframe src="assets/showcase/underdog/underdog-widebanner.html" width="970" height="90" scrolling="no" title="Underdog 970x90"></iframe></div></div>
       </div>
 </section>
 <section style="max-width:1180px;margin:0 auto;padding:72px 40px 88px;">
@@ -352,12 +375,12 @@
       <button class="adtab active" data-gal="g03" data-ex="0">LM Growth Summit</button>
   </div>
       <div class="adpanel" data-gal="g03" data-ex="0" style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;">
-        <div class="adframe"><div class="adcap">Billboard · 970×250 · HTML5</div><div class="adbox" style="width:970px;"><iframe src="assets/showcase/lm-growth-summit/lm-billboard.html" width="970" height="250" scrolling="no" title="LM Growth Summit 970x250"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Medium Rectangle · 300×250 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/lm-growth-summit/lm-rectangle.html" width="300" height="250" scrolling="no" title="LM Growth Summit 300x250"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Half Page · 300×600 · HTML5</div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/lm-growth-summit/lm-halfpage.html" width="300" height="600" scrolling="no" title="LM Growth Summit 300x600"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Wide Skyscraper · 160×600 · HTML5</div><div class="adbox" style="width:160px;"><iframe src="assets/showcase/lm-growth-summit/lm-skyscraper.html" width="160" height="600" scrolling="no" title="LM Growth Summit 160x600"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Leaderboard · 728×90 · HTML5</div><div class="adbox" style="width:728px;"><iframe src="assets/showcase/lm-growth-summit/lm-leaderboard.html" width="728" height="90" scrolling="no" title="LM Growth Summit 728x90"></iframe></div></div>
-        <div class="adframe"><div class="adcap">Mobile Banner · 320×50 · HTML5</div><div class="adbox" style="width:320px;"><iframe src="assets/showcase/lm-growth-summit/lm-mobilebanner.html" width="320" height="50" scrolling="no" title="LM Growth Summit 320x50"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Billboard · 970×250 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:970px;"><iframe src="assets/showcase/lm-growth-summit/lm-billboard.html" width="970" height="250" scrolling="no" title="LM Growth Summit 970x250"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Medium Rectangle · 300×250 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/lm-growth-summit/lm-rectangle.html" width="300" height="250" scrolling="no" title="LM Growth Summit 300x250"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Half Page · 300×600 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:300px;"><iframe src="assets/showcase/lm-growth-summit/lm-halfpage.html" width="300" height="600" scrolling="no" title="LM Growth Summit 300x600"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Wide Skyscraper · 160×600 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:160px;"><iframe src="assets/showcase/lm-growth-summit/lm-skyscraper.html" width="160" height="600" scrolling="no" title="LM Growth Summit 160x600"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Leaderboard · 728×90 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:728px;"><iframe src="assets/showcase/lm-growth-summit/lm-leaderboard.html" width="728" height="90" scrolling="no" title="LM Growth Summit 728x90"></iframe></div></div>
+        <div class="adframe"><div class="adcap"><span>Mobile Banner · 320×50 · HTML5</span><button class="replay icon" type="button" aria-label="Replay this ad" title="Replay">↻</button></div><div class="adbox" style="width:320px;"><iframe src="assets/showcase/lm-growth-summit/lm-mobilebanner.html" width="320" height="50" scrolling="no" title="LM Growth Summit 320x50"></iframe></div></div>
       </div>
 </section>
 <a class="nextlink" href="prickles-and-pots.html" style="display:block;border-top:1.5px solid #16161A;background:#F7F6F4;transition:background .15s ease;">
